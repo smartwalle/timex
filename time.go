@@ -288,7 +288,7 @@ func (t Time[T]) Value() (driver.Value, error) {
 	return t.utc, nil
 }
 
-func (t *Time[T]) Scan(value interface{}) (err error) {
+func (t *Time[T]) Scan(value any) (err error) {
 	if t == nil {
 		return fmt.Errorf("timekit: scan on nil Time")
 	}
