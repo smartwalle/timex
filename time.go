@@ -472,3 +472,12 @@ func InRange(t UTCTime, u1 UTCTime, u2 UTCTime) bool {
 	var current = t.UTC()
 	return !current.Before(start) && !current.After(end)
 }
+
+// As 把时间转换成另一个时区类型。
+//
+// 该函数在所有支持的 Go 版本上都可用；Go 1.27 及以上还可以直接使用 Time[T].As 方法。
+//
+//	cst.Now() -> timekit.As(cst.Now(), utc.Timezone{})
+func As[T Timezone, U Timezone](t Time[T], _ U) Time[U] {
+	return Time[U]{utc: t.utc}
+}
